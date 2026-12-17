@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aether Orbit 3D — Space Logic &amp; Earth Runner</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+<!-- STEP 1: INTRO MELAYANG DI ANGKASA -->
+<div class="intro-layer" id="intro">
+  <div class="intro-card">
+    <div class="intro-tag">ORBITAL DRIFT // STEP 01</div>
+    <div class="intro-title">Memindai Sektor Angkasa</div>
+    <p class="intro-sub">Menyiapkan ruang terbang kosmik, gerbang jawaban, dan sensor alien…</p>
+    <div class="intro-bar"><span id="introFill"></span></div>
+    <button type="button" class="ghost-btn intro-skip" id="skipIntroBtn">Masuk Menu →</button>
+  </div>
+</div>
+
+<!-- HUD SAAT BERMAIN -->
+<div class="ui off" id="top">
+  <div class="box hud">
+    <span id="prog">Soal 1/10</span>
+    <span id="lives">♥♥♥</span>
+    <span id="timerBox" class="badge b-amber">⏱ <b id="qTimer">15</b>s</span>
+    <span>⚡ <b id="dashBar">100%</b></span>
+    <span id="shield" class="badge b-blue hidden">🛡️ PERISAI</span>
+    <span id="pw" class="badge b-cyan hidden"></span>
+    <span>🪙 <b id="coins">0</b></span>
+    <span>Skor <b id="score">0</b></span>
+    <button type="button" class="chip icon-btn" id="muteBtn" aria-label="Suara">🔊</button>
+    <button type="button" class="chip icon-btn" id="pauseBtn" aria-label="Jeda">⏸</button>
+  </div>
+  <div class="box hidden" id="q"></div>
+</div>
+
+<div class="ui off" id="bottom">
+  <div class="box hidden" id="msg"></div>
+  <div id="hint">← → / A D / 1 2 3 pindah jalur · Shift/E dash · W lompat · S merunduk · P jeda</div>
+</div>
+
+<!-- STEP 2: MENU UTAMA (KARAKTER TERBANG DI BACKGROUND RAMAI) -->
+<div class="screen start-screen hidden" id="start">
+  <div class="card start-card">
+    <div class="top-mini">
+      <div class="wallet-group">
+        <span id="bestBadge">🏆 Rekor: 0</span>
+        <span class="coin-wallet">🪙 Saldo: <b id="walletCoins">0</b></span>
+      </div>
+      <div class="mini-links">
+        <button type="button" class="link-btn" id="howBtn">Panduan</button>
+        <button type="button" class="link-btn" id="rankBtn">Peringkat</button>
+        <button type="button" class="link-btn" id="aboutBtn">Tentang</button>
+      </div>
+    </div>
+
+    <h1>Aether <mark>Orbit</mark> 3D</h1>
+    <p class="sub">Mode menu: penjelajah terbang bebas di angkasa. Tekan Mulai untuk lari di atas Bumi.</p>
+
+    <input id="nameInput" maxlength="16" placeholder="Nama penjelajah (opsional)" aria-label="Nama pemain">
+
+    <div class="group-title">Karakter</div>
+    <button type="button" class="char-launcher" id="openCharBtn">
+      <span class="char-launcher-left" id="activeCharSummary">Karakter: Vortex-01</span>
+      <span class="char-launcher-right">Pilih (10) →</span>
+    </button>
+
+    <div class="group-title">Kategori Soal</div>
+    <div class="chips" id="cats"></div>
+
+    <div class="group-title">Tingkat Kesulitan</div>
+    <div class="chips" id="diffs"></div>
+    <div class="mode-note" id="modeNote"></div>
+
+    <button type="button" class="primary full-btn" id="startBtn">Mulai Misi</button>
+  </div>
+</div>
+
+<!-- HALAMAN KHUSUS PILIH KARAKTER -->
+<div class="screen hidden" id="charPage">
+  <div class="card char-page-card">
+    <div class="char-page-head">
+      <h1>Pilih <mark>Karakter</mark></h1>
+      <span class="coin-wallet">🪙 Saldo: <b id="charPageCoins">0</b></span>
+    </div>
+
+    <div class="preview-box" id="charPreviewBox">
+      <div class="preview-svg-wrap" id="charSvgPreview"></div>
+      <div class="preview-info">
+        <div class="preview-name" id="previewName">Vortex-01</div>
+        <div class="preview-spec" id="previewSpec">Tier I · Helm Kubah &amp; Thruster</div>
+        <div class="preview-status" id="previewStatus">Terbuka</div>
+        <button type="button" class="unlock-btn hidden" id="unlockCharBtn">Buka Pakai Koin</button>
+      </div>
+    </div>
+
+    <div class="char-roster" id="charRoster"></div>
+
+    <button type="button" class="alt full-btn" id="closeCharBtn">Simpan &amp; Kembali</button>
+  </div>
+</div>
+
+<!-- PANDUAN -->
+<div class="screen hidden" id="how">
+  <div class="card">
+    <h1>Cara <mark>Bermain</mark></h1>
+    <ol>
+      <li><b>Pilih Gerbang Benar:</b> Arahkan karakter ke gerbang <b>A / B / C</b> memakai <code>← →</code>, <code>A D</code>, atau <code>1 2 3</code> (HP: ketuk sisi kiri/kanan).</li>
+      <li><b>Lintasan di Atas Bumi:</b> Saat mulai bermain, lintasan berbelok terbentang di atas permukaan Bumi yang melengkung.</li>
+      <li><b>Dash, Lompat &amp; Runduk:</b> Tekan <code>Shift</code>/<code>E</code> untuk <i>dash</i>, <code>W</code> (geser atas) lompati <b>Batu Lava</b>, <code>S</code> (geser bawah) merunduk di bawah <b>Laser</b>.</li>
+      <li><b>Alien &amp; Jawaban Benar 👽:</b> Alien muncul mengejar saat salah. Jawab benar terus untuk mengusirnya sampai hilang!</li>
+      <li><b>Nyawa Habis:</b> Jika nyawa habis, Alien Raksasa akan menerkam karaktermu sebelum menampilkan hasil rapor.</li>
+    </ol>
+    <button type="button" class="backBtn alt">Kembali</button>
+  </div>
+</div>
+
+<!-- TENTANG -->
+<div class="screen hidden" id="about">
+  <div class="card">
+    <h1>Ten<mark>tang</mark></h1>
+    <p><b>Aether Orbit 3D</b> — Game kuis &amp; refleks luar angkasa berbasis Three.js dengan ruang terbang di beranda, lintasan di atas Bumi, 10 karakter bertingkat, dan soal hingga level mahasiswa.</p>
+    <p>Kelompok 4 · Mata Kuliah <b>Grafika Komputer</b><br>Dosen: <b>Muhammad Rijal, S.Kom., M.Kom</b></p>
+    <button type="button" class="backBtn alt">Kembali</button>
+  </div>
+</div>
+
+<!-- PERINGKAT -->
+<div class="screen hidden" id="rank">
+  <div class="card">
+    <h1>Pering<mark>kat</mark></h1>
+    <ol id="rankList"></ol>
+    <button type="button" class="backBtn alt">Kembali</button>
+  </div>
+</div>
+
+<!-- JEDA -->
+<div class="screen hidden" id="pause">
+  <div class="card">
+    <h1>Jeda</h1>
+    <div class="menu">
+      <button type="button" class="primary" id="resumeBtn">Lanjutkan</button>
+      <button type="button" class="alt" id="quitBtn">Keluar ke Beranda</button>
+    </div>
+  </div>
+</div>
+
+<!-- RAPOR AKHIR -->
+<div class="screen hidden" id="end">
+  <div class="card">
+    <h1 id="endTitle">Rapor</h1>
+    <div class="grade" id="grade">A</div>
+    <p id="endMsg"></p>
+    <p>Skor <b id="fScore">0</b> · Benar <b id="fCorrect">0</b> · Koin <b id="fCoins">0</b> · Streak <b id="fStreak">0</b></p>
+    <div id="review"></div>
+    <div class="menu">
+      <button type="button" class="primary" id="againBtn">Main Lagi</button>
+      <button type="button" class="alt" id="homeBtn">Kembali ke Beranda</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function showErr(msg){
+  var d=document.createElement('pre');
+  d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:999;margin:0;padding:10px;background:#3b0712;color:#fecdd3;font:13px monospace;white-space:pre-wrap';
+  d.textContent='ERROR: '+msg;
+  document.body.appendChild(d);
+}
+window.addEventListener('error',function(e){
+  showErr(e.message+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+')');
+});
+window.addEventListener('unhandledrejection',function(e){
+  showErr(String(e.reason));
+});
+</script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
